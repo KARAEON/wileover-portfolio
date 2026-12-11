@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ExternalLink, SendHorizonal } from "lucide-react";
+import { Check, ExternalLink, SendHorizonal } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -30,10 +30,16 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
   const onSubmit = handleSubmit((values) => {
     toast.success(`Thanks, ${values.name}!`, {
       description: "Your message was submitted. This demo does not send or store messages.",
-      className: "!w-[min(26rem,calc(100vw-2rem))] !items-start !gap-3 !rounded-xl !px-4 !py-4",
+      icon: (
+        <span className="flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <Check className="size-3.5" strokeWidth={3} />
+        </span>
+      ),
+      className:
+        "!w-[min(26rem,calc(100vw-2rem))] !items-start !gap-3 !rounded-md !border-primary/35 !bg-card !px-4 !py-4 !text-card-foreground !shadow-[var(--shadow-premium)]",
       classNames: {
         title: "!text-sm !font-semibold !leading-5",
-        description: "!mt-1 !text-[13px] !leading-5 !opacity-80",
+        description: "!mt-1 !text-[13px] !leading-5 !text-muted-foreground",
         icon: "!mt-0.5 !size-5",
       },
       duration: 5000,

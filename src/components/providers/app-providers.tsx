@@ -11,7 +11,6 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
         {children}
         <Toaster
           position="top-right"
-          richColors
           toastOptions={{
             classNames: {
               toast:
