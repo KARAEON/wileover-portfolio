@@ -17,7 +17,7 @@ const sora = Sora({
 const portfolioTitle = `${portfolioContent.name} | Portfolio`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://wileover.vercel.app"),
+  metadataBase: new URL("https://wileover-portfolio.vercel.app"),
   title: {
     default: portfolioTitle,
     template: `%s | ${portfolioContent.name}`,

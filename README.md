@@ -58,7 +58,7 @@ Resume:
 
 Metadata and deployment URL:
 
-- The default production URL is set to `https://wileover.vercel.app` in [src/app/layout.tsx](/d:/3rd%20yr/portfolio/src/app/layout.tsx). Update it only if you move to another domain later.
+- The production URL is `https://wileover-portfolio.vercel.app` and is used for canonical metadata in [src/app/layout.tsx](/d:/3rd%20yr/portfolio/src/app/layout.tsx).
 
 ## Contact Form Behavior
 
@@ -72,16 +72,16 @@ The contact modal validates the visitor input in the browser, shows a success co
 - Responsive layout, section navigation, and light/dark theme controls
 - Setup instructions and deployment guidance are included above
 
-Live site: [https://wileover.vercel.app](https://wileover.vercel.app) (confirm this deployment is public and reachable before submission).
+Live site: [https://wileover-portfolio.vercel.app](https://wileover-portfolio.vercel.app).
 
 ## Deployment
 
-For a free deployment on Vercel:
+This portfolio is deployed on Vercel. To deploy updates, connect the GitHub repository and deploy the `master` branch, or use the Vercel CLI from the project root:
 
-1. Install the Vercel CLI if needed: `npm install -g vercel`
-2. Run `vercel` in the project root and use `wileover` as the project name if available.
-3. Run `vercel --prod` to create the production deployment.
-4. Use `https://wileover.vercel.app` as the primary production URL. If that subdomain is unavailable in your account, use `wileover-portfolio.vercel.app`, then `wileover-site.vercel.app`.
+```bash
+npm install -g vercel
+vercel --prod
+```
 
 ## Available Scripts
 
