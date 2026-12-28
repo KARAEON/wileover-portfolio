@@ -40,6 +40,7 @@ export type ExperienceItem = {
   year: string;
   active?: boolean;
   highlight?: boolean;
+  announcementUrl?: string;
 };
 
 export type Recommendation = {
@@ -76,13 +77,13 @@ export type GalleryItem = {
 export const portfolioContent = {
   // Replace the values in this object with your own content, links, and credentials.
   name: "Wileover Gordove",
-  role: "IT Student / Backend-Focused Developer",
+  role: "Full-Stack Software Developer (Backend Focus)",
   location: "Catbalogan City, Samar",
   email: "wileover@gmail.com",
   resumePath: "/resume.pdf",
   seo: {
     description:
-      "Portfolio website for Wileover Gordove, an IT student and backend-focused developer building practical systems, APIs, and reliable full-stack applications.",
+      "Wileover Gordove is a full-stack software developer and BS Information Technology student focused on backend development, REST APIs, and relational databases.",
     keywords: [
       "IT student portfolio",
       "backend developer portfolio",
@@ -94,9 +95,8 @@ export const portfolioContent = {
     ],
   },
   header: {
-    roleLine: "IT Student | Backend-Focused Developer | Systems Builder",
     badge: {
-      label: "IT Fair Champion \u2022 rSCENE Top 6 \u2022 Daloy Awards 2026",
+      label: "TRON Cup Qualifiers Champion \u2022 Daloy Awards 2026",
       href: "#awards-gallery",
     },
     actions: [
@@ -116,9 +116,9 @@ export const portfolioContent = {
   },
   about: {
     paragraphs: [
-      "I'm an IT student and backend-focused developer interested in API design, data systems, and building reliable applications. I enjoy taking a problem from concept to a working solution.",
+      "I'm a BS Information Technology student and full-stack software developer with a focus on backend development. I build web applications with Laravel and Next.js, with a particular interest in REST APIs, relational databases, and the workflows they support.",
       "I contribute as a developer on collaborative projects. My work on GuardaIner helped the team reach finalist status at Visayas ClusterRice, and I helped develop the flood warning system that won IT Fair 2023. A project I worked on also earned Top 6 recognition at rSCENE 2025.",
-      "I'm strengthening my skills in Node.js, Python, databases, REST APIs, and full-stack development as I prepare for internships and opportunities to build useful software.",
+      "I'm seeking a software development internship or junior developer role where I can contribute across the stack and deepen my backend experience.",
     ],
   },
   techStack: [
@@ -128,15 +128,15 @@ export const portfolioContent = {
     },
     {
       title: "Backend",
-      items: ["PHP", "Laravel", "Node.js", "Python", "REST APIs", "Prisma", "Auth.js"],
+      items: ["PHP", "Laravel", "Node.js", "Python", "REST APIs", "Prisma", "Auth.js", "Server-Sent Events"],
     },
     {
       title: "Data, Maps & 3D",
-      items: ["PostgreSQL", "MySQL", "SQLite", "Redis", "Leaflet", "MapLibre GL", "Three.js", "React Three Fiber", "Chart.js"],
+      items: ["SQL", "PostgreSQL", "MySQL", "MariaDB", "SQLite", "Redis", "Leaflet", "MapLibre GL", "Three.js", "React Three Fiber", "Chart.js"],
     },
     {
       title: "Deployment",
-      items: ["Git", "GitHub", "Vercel", "Docker"],
+      items: ["Git", "GitHub", "Vercel", "Vercel Blob", "Docker"],
     },
   ] satisfies TechStackGroup[],
   projects: [
@@ -221,20 +221,6 @@ export const portfolioContent = {
       ],
       previewImage: "/commissions/primark-preview.jpg",
       previewUrl: "https://primark-stall-rental-three.vercel.app/",
-      demoAccounts: [
-        {
-          label: "Vendor demo",
-          href: "https://primark-stall-rental-three.vercel.app/",
-          email: "frank@gmail.com",
-          password: "frank123",
-        },
-        {
-          label: "Admin / owner demo",
-          href: "https://primark-stall-rental-three.vercel.app/",
-          email: "markjamesmabansag69@gmail.com",
-          password: "-sgVlPmyJi7cAk-qmID9R32Hf",
-        },
-      ],
     },
     {
       title: "AgriMarket Connect",
@@ -249,14 +235,6 @@ export const portfolioContent = {
       ],
       previewImage: "/commissions/agrimarket-updated-preview.jpg",
       previewUrl: "https://agriconnect-tawny-ten.vercel.app/",
-      demoAccounts: [
-        {
-          label: "Production admin login",
-          href: "https://agriconnect-tawny-ten.vercel.app/login",
-          email: "mao-admin@local.agrimarket",
-          password: "admin123",
-        },
-      ],
     },
     {
       title: "Passenger Boat Scheduling System",
@@ -280,10 +258,19 @@ export const portfolioContent = {
       active: true,
     },
     {
-      title: "Daloy — Startup Challenge 1st Runner-Up",
-      organization: "Philippine Startup Challenge, Eastern Visayas Regional Pitching Competition",
+      title: "TRON Cup 2027 Qualifiers — Champion",
+      organization:
+        "Samar State University won the 8th Infantry Division’s Cyber Defense Exercise Qualifiers on December 14–15, 2026, earning a spot at the national TRON Cup 2027 representing the division and Eastern Visayas.",
       year: "2026",
       highlight: true,
+      announcementUrl: "https://www.facebook.com/share/p/1JwWKjiXSb/",
+    },
+    {
+      title: "Daloy — Startup Challenge 1st Runner-Up",
+      organization: "Philippine Startup Challenge XI, Eastern Visayas Regional Pitching Competition organized by DICT Region VIII",
+      year: "2026",
+      highlight: true,
+      announcementUrl: "https://www.facebook.com/share/p/1EAFJshbYW/",
     },
     {
       title: "rSCENE 2026 Hackathon — 3rd Runner-Up",
@@ -413,6 +400,21 @@ export const portfolioContent = {
     },
   ] satisfies UtilityCard[],
   gallery: [
+    {
+      title: "TRON Cup 2027 Qualifiers Champion Plaque",
+      subtitle: "The champion plaque awarded to Samar State University, alongside Wileover Gordove’s participation certificate.",
+      imageSrc: "/awards/tron-cup-champion-certificate.jpg",
+    },
+    {
+      title: "TRON Cup Qualifiers Team Photo",
+      subtitle: "The Samar State University team with the championship plaque and participation certificates.",
+      imageSrc: "/awards/tron-cup-team.jpg",
+    },
+    {
+      title: "TRON Cup Qualifiers Team Awards",
+      subtitle: "The championship plaque and participation certificates presented to the Samar State University team.",
+      imageSrc: "/awards/tron-cup-team-awards.jpg",
+    },
     {
       title: "Daloy Startup Challenge Award",
       subtitle: "Team KRAEON’s 1st Runner-Up award in the 2026 Eastern Visayas regional pitching competition.",

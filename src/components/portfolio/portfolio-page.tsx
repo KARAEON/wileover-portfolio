@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import {
   portfolioContent,
+  type ExperienceItem,
   type GalleryItem,
   type HeaderAction,
   type Project,
@@ -1240,25 +1241,36 @@ function ProjectAccordionCard({
   project,
   isOpen,
   onToggle,
+  alignHeight = false,
 }: {
   project: Project;
   isOpen: boolean;
   onToggle: () => void;
+  alignHeight?: boolean;
 }) {
   const panelId = `project-panel-${project.title.toLowerCase().replace(/\s+/g, "-")}`;
 
   return (
-    <section className="interactive-lift overflow-hidden border border-border bg-card shadow-[0_10px_24px_rgba(15,23,42,0.03)] transition-colors duration-200 hover:border-foreground/10 hover:bg-muted/45 hover:shadow-[var(--shadow-soft)]">
+    <section className={cn(
+      "interactive-lift overflow-hidden border border-border bg-card shadow-[0_10px_24px_rgba(15,23,42,0.03)] transition-colors duration-200 hover:border-foreground/10 hover:bg-muted/45 hover:shadow-[var(--shadow-soft)]",
+      alignHeight && "flex h-full flex-col",
+    )}>
       <ProjectPreview project={project} />
       <button
         type="button"
         aria-expanded={isOpen}
         aria-controls={panelId}
-        className="group flex w-full flex-col px-5 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className={cn(
+          "group flex w-full flex-col px-5 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          alignHeight && "flex-1",
+        )}
         onClick={onToggle}
       >
         <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 items-start justify-between gap-3">
+          <div className={cn(
+            "flex min-w-0 items-start",
+            alignHeight ? "flex-col gap-1" : "justify-between gap-3",
+          )}>
             <h3 className="font-display text-[1.55rem] font-semibold leading-tight tracking-tight text-foreground">
               {project.title}
             </h3>
@@ -1274,11 +1286,14 @@ function ProjectAccordionCard({
           <ChevronDown
             className={cn(
               "mt-1 size-4 text-muted-foreground transition-transform duration-300 group-hover:text-foreground",
+              alignHeight && "shrink-0",
               isOpen && "rotate-180 text-foreground",
             )}
           />
         </div>
-        <p className="mt-3 text-sm leading-7 text-foreground/85">{project.description}</p>
+        <p className={cn("mt-3 text-sm leading-7 text-foreground/85", alignHeight && "mb-auto")}>
+          {project.description}
+        </p>
         <span className="mt-4 inline-flex w-fit rounded-sm bg-muted px-3 py-1 font-mono text-sm text-foreground/88 transition-colors duration-200 group-hover:bg-background dark:group-hover:bg-background/80">
           {project.badge}
         </span>
@@ -1384,7 +1399,7 @@ function RecentProjectsSection({
 
   return (
     <ModuleShell title={title}>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className={cn("grid gap-4 md:grid-cols-2", !widePreviews && openProjectTitle && "items-start")}>
         {projects.map((project, index) => {
           const isOpen = openProjectTitle === project.title;
 
@@ -1393,6 +1408,7 @@ function RecentProjectsSection({
               <ProjectAccordionCard
                 project={project}
                 isOpen={isOpen}
+                alignHeight={!widePreviews}
                 onToggle={() =>
                   setOpenProjectTitle((currentTitle) =>
                     currentTitle === project.title ? null : project.title,
@@ -1408,7 +1424,7 @@ function RecentProjectsSection({
 }
 
 function RecentAchievementsSection() {
-  const achievements = portfolioContent.experience.filter((item) => item.highlight);
+  const achievements: ExperienceItem[] = portfolioContent.experience.filter((item) => item.highlight);
 
   return (
     <ModuleShell title="Recent Achievements">
@@ -1419,6 +1435,17 @@ function RecentAchievementsSection() {
               <div>
                 <p className="text-base font-semibold text-foreground">{achievement.title}</p>
                 <p className="text-sm text-muted-foreground">{achievement.organization}</p>
+                {achievement.announcementUrl && (
+                  <a
+                    href={achievement.announcementUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Facebook announcement for ${achievement.title}`}
+                    className="mt-2 inline-block text-sm font-medium text-foreground underline underline-offset-4"
+                  >
+                    View announcement on Facebook
+                  </a>
+                )}
               </div>
               <span className="pt-1 text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">
                 {achievement.year}
@@ -1470,7 +1497,7 @@ export function PortfolioPage() {
                     </p>
 
                     <p className="pt-2 text-[1.15rem] text-foreground">
-                      {portfolioContent.header.roleLine}
+                      {portfolioContent.role}
                     </p>
                   </div>
 

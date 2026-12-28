@@ -14,10 +14,10 @@ const sora = Sora({
   subsets: ["latin"],
 });
 
-const portfolioTitle = `${portfolioContent.name} | Portfolio`;
+const portfolioTitle = `${portfolioContent.name} | ${portfolioContent.role}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://wileover-portfolio.vercel.app"),
+  metadataBase: new URL(process.env.RENDER_EXTERNAL_URL ?? "https://wileover-portfolio.vercel.app"),
   title: {
     default: portfolioTitle,
     template: `%s | ${portfolioContent.name}`,
