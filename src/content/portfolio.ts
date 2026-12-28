@@ -150,7 +150,7 @@ export const portfolioContent = {
         "Built with Team KRAEON for the Philippine Startup Challenge Eastern Visayas regional pitching competition and the rSCENE 2026 hackathon.",
         "Daloy helps communities explore water allocation, reservoirs, and planning scenarios through an interactive decision sandbox.",
       ],
-      previewUrl: "https://daloy-updated.onrender.com/",
+      previewUrl: "https://daloy-updated.onrender.com/#demo",
       previewImage: "/daloy-preview.png",
     },
     {
