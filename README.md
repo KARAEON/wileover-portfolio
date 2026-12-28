@@ -58,7 +58,7 @@ Resume:
 
 Metadata and deployment URL:
 
-- The production URL is `https://wileover-portfolio.vercel.app` and is used for canonical metadata in [src/app/layout.tsx](/d:/3rd%20yr/portfolio/src/app/layout.tsx).
+- Render supplies the public URL used for canonical metadata in [src/app/layout.tsx](src/app/layout.tsx).
 
 ## Contact Form Behavior
 
@@ -72,16 +72,11 @@ The contact modal validates the visitor input in the browser, shows a success co
 - Responsive layout, section navigation, and light/dark theme controls
 - Setup instructions and deployment guidance are included above
 
-Live site: [https://wileover-portfolio.vercel.app](https://wileover-portfolio.vercel.app).
+Live site: [https://wileover-portfolio.onrender.com](https://wileover-portfolio.onrender.com).
 
 ## Deployment
 
-This portfolio is deployed on Vercel. To deploy updates, connect the GitHub repository and deploy the `master` branch, or use the Vercel CLI from the project root:
-
-```bash
-npm install -g vercel
-vercel --prod
-```
+The portfolio uses a Render Static Site built from the render-deploy branch. Render runs npm install && npm run build and publishes the out directory. Trigger a manual deploy in Render after pushing updates to this branch.
 
 ## Available Scripts
 

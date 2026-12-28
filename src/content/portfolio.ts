@@ -150,7 +150,7 @@ export const portfolioContent = {
         "Built with Team KRAEON for the Philippine Startup Challenge Eastern Visayas regional pitching competition and the rSCENE 2026 hackathon.",
         "Daloy helps communities explore water allocation, reservoirs, and planning scenarios through an interactive decision sandbox.",
       ],
-      previewUrl: "https://duloy.vercel.app/#demo",
+      previewUrl: "https://daloy-water.onrender.com/#demo",
       previewImage: "/daloy-preview.png",
     },
     {
@@ -220,7 +220,6 @@ export const portfolioContent = {
         "The latest version also includes due date reminders and SMS notification support when a provider is configured.",
       ],
       previewImage: "/commissions/primark-preview.jpg",
-      previewUrl: "https://primark-stall-rental-three.vercel.app/",
     },
     {
       title: "AgriMarket Connect",
@@ -234,7 +233,6 @@ export const portfolioContent = {
         "Includes map-assisted location entry, operational CSV exports, and optional Redis-backed live updates.",
       ],
       previewImage: "/commissions/agrimarket-updated-preview.jpg",
-      previewUrl: "https://agriconnect-tawny-ten.vercel.app/",
     },
     {
       title: "Passenger Boat Scheduling System",
@@ -247,7 +245,6 @@ export const portfolioContent = {
         "The site also provides reservation lookup, trip updates, and practical information for passengers before they head to the port.",
       ],
       previewImage: "/commissions/passenger-boat-preview.webp",
-      previewUrl: "https://passenger-boat-scheduling.vercel.app/",
     },
   ] satisfies Project[],
   experience: [
